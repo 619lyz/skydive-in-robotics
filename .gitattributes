@@ -1,0 +1,4 @@
+* text=auto
+web/vendor/*.js linguist-vendored -diff
+web/assets/panda-assets.js linguist-generated -diff
+web/assets/wood.js linguist-generated -diff
