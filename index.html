@@ -1,0 +1,545 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 619lyz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party notices are in licenses/.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6fa" />
+    <link rel="icon" href="assets/star.svg" type="image/svg+xml" />
+    <title>Skydive in Robotics · 机械臂仿真台</title>
+    <link rel="stylesheet" href="src/style.css?v=3" />
+    <link rel="stylesheet" href="src/welcome.css?v=5" />
+    <link rel="stylesheet" href="src/focus.css?v=4" />
+  </head>
+  <body>
+    <dialog id="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-page">
+        <div class="welcome-header">
+          <a
+            class="repo-link"
+            href="https://github.com/619lyz/skydive-in-robotics?tab=readme-ov-file"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub · 619lyz/skydive-in-robotics"
+          >
+            <img src="assets/github.svg" width="32" height="32" alt="GitHub" />
+            <span>619lyz</span><span class="repo-slash">/</span><strong>skydive-in-robotics</strong>
+          </a>
+          <div class="welcome-nav">
+            <a
+              href="https://github.com/619lyz/skydive-in-robotics/blob/main/docs/guide.zh-CN.md?tab=readme-ov-file"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5q4-2 9 0 4-2 9 0v14q-4-2-9 0-5-2-9 0ZM12 5v14" />
+              </svg>
+              操作指南
+            </a>
+            <a
+              id="feedbackLink"
+              href="https://github.com/619lyz/skydive-in-robotics/issues/new?tab=readme-ov-file"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="在 GitHub 上公开提交问题，需要登录"
+              aria-label="问题反馈 · 在 GitHub 上公开提交问题，需要登录"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 14a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3ZM7 8h8M7 12h5"
+                />
+              </svg>
+              问题反馈
+            </a>
+            <a
+              href="https://github.com/619lyz/skydive-in-robotics?tab=readme-ov-file"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看源码
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="welcome-hero">
+          <div class="welcome-copy">
+            <p class="welcome-eyebrow"><span></span>机械臂仿真台</p>
+            <h2 id="welcomeTitle" lang="en" tabindex="-1" autofocus>
+              Skydive <span>in Robotics</span>
+            </h2>
+            <p class="welcome-question">
+              只看双路相机画面、只用屏幕控件，<br />OpenAI Skydive 能完成机械臂仿真任务吗？
+            </p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="orbit"></div>
+            <div class="art-shadow"></div>
+            <img
+              src="assets/panda-star.webp"
+              alt=""
+              width="1560"
+              height="1560"
+              fetchpriority="high"
+            />
+            <svg class="sparkles" viewBox="0 0 100 100">
+              <path d="M9 50q.3 3.3 2.8 3.6Q9.3 54 9 57.2q-.3-3.2-2.8-3.6Q8.7 53.3 9 50Z" />
+              <path d="M36 68q.35 2.6 2.1 2.8-1.75.3-2.1 2.9-.3-2.6-2.1-2.9Q35.7 70.6 36 68Z" />
+              <path d="M39 64q.1 1.4 1.3 1.7-1.2.2-1.3 1.6-.2-1.4-1.3-1.6Q38.8 65.4 39 64Z" />
+            </svg>
+          </div>
+          <div class="welcome-actions">
+            <p class="phone-note" hidden>建议使用电脑浏览器体验仿真</p>
+            <div class="welcome-links">
+              <a
+                id="starRepo"
+                href="https://github.com/619lyz/skydive-in-robotics?tab=readme-ov-file"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Star on GitHub · 在新标签页打开仓库"
+              >
+                <img src="assets/star.svg" width="21" height="21" alt="" />
+                Star on GitHub
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+              </a>
+              <a id="enterSim" href="#sim"
+                >进入仿真
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+              </a>
+            </div>
+            <p class="welcome-thanks">
+              <svg viewBox="0 0 32 26" aria-hidden="true">
+                <path d="M30 22Q6 23 5 3m-4 8L5 2l7 6" />
+              </svg>
+              如果这个项目对你有帮助，欢迎到仓库点个 Star！
+            </p>
+          </div>
+        </div>
+        <div class="welcome-footer">
+          <a
+            href="https://github.com/619lyz/skydive-in-robotics/blob/main/LICENSE?tab=readme-ov-file"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MIT License</a
+          >
+          <div class="welcome-specs" lang="en">
+            Franka Panda <span></span> MuJoCo <span></span> WebAssembly
+          </div>
+          <a href="#sim" class="skip-key"><kbd>Esc</kbd> 跳过开屏</a>
+        </div>
+      </div>
+    </dialog>
+    <template id="simulator">
+      <header class="topbar">
+        <a
+          class="brand"
+          href="https://github.com/619lyz/skydive-in-robotics?tab=readme-ov-file"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Please star · 在新标签页打开 GitHub 仓库"
+          title="喜欢这个项目？欢迎在 GitHub 上点个 Star"
+        >
+          <img src="assets/github.svg" width="24" height="24" alt="GitHub" />
+          <span>Please star</span>
+          <img class="brand-star" src="assets/star.svg" width="17" height="17" alt="" />
+        </a>
+        <aside id="focusTip" aria-labelledby="focusTipTitle" hidden>
+          <i data-icon="focus"></i>
+          <div>
+            <strong id="focusTipTitle">用 Skydive 测试时，推荐开启简约模式</strong>
+            <p>只显示双路画面和操控台，按 <kbd>Esc</kbd> 返回。</p>
+          </div>
+          <button id="tryFocus" type="button">进入简约模式</button>
+          <button id="dismissFocusTip" type="button" aria-label="关闭简约模式提示">
+            <i data-icon="x"></i>
+          </button>
+        </aside>
+        <div class="segmented mode-switch" role="group" aria-label="操控方式">
+          <button id="axisMode" aria-pressed="false" aria-controls="gizmo">
+            <i data-icon="axes"></i>拖拽控制
+          </button>
+          <button
+            id="buttonMode"
+            aria-pressed="true"
+            aria-controls="buttons"
+            title="关节角、末端增量、位姿读数与程序接口"
+          >
+            <i data-icon="joint"></i>按钮控制
+          </button>
+        </div>
+        <nav>
+          <button
+            id="focusMode"
+            class="base"
+            aria-label="简约模式"
+            title="只显示双路相机和当前操控台，按 Esc 退出"
+          >
+            <i data-icon="expand"></i>简约模式
+          </button>
+          <button
+            id="api"
+            aria-label="程序接口"
+            class="flat"
+            title="查看 JavaScript 和 Python 调用方式"
+          >
+            <i data-icon="code"></i>程序接口
+          </button>
+          <button id="reset" aria-label="重置场景" class="base">
+            <i data-icon="reset"></i>重置场景
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div class="visual-column">
+          <section class="panel scene">
+            <div class="scene-header">
+              <button
+                id="sceneChoice"
+                class="scene-choice"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="sceneList"
+                aria-label="选择任务场景"
+              >
+                <i data-icon="cube"></i><span id="sceneTitle">桌面取碗</span
+                ><i data-icon="down"></i>
+              </button>
+              <div
+                id="sceneList"
+                class="scene-list"
+                hidden
+                role="group"
+                aria-label="选择任务场景"
+              ></div>
+              <h2 id="instruction"></h2>
+              <span class="model" id="sceneRef"></span>
+            </div>
+            <div id="viewport" class="viewport">
+              <canvas id="mainView" aria-label="机械臂主视角"></canvas>
+              <span class="cam-tag"><i data-icon="camera"></i><b id="mainLabel">主视角</b></span>
+              <div class="toolbar">
+                <button
+                  id="grid"
+                  aria-label="显示桌面网格"
+                  title="显示桌面网格"
+                  aria-pressed="false"
+                >
+                  <i data-icon="grid"></i>
+                </button>
+                <button id="recenter" aria-label="恢复默认视角" title="恢复默认视角">
+                  <i data-icon="focus"></i>
+                </button>
+                <em></em>
+                <button id="fullscreen" aria-label="全屏查看" title="全屏查看">
+                  <i data-icon="expand"></i>
+                </button>
+              </div>
+              <div class="fault" id="fault" role="alert" hidden></div>
+            </div>
+          </section>
+          <div class="lower-deck">
+            <section class="panel wrist-panel" aria-label="第二相机">
+              <canvas id="wristView" aria-label="腕部相机画面"></canvas>
+              <span class="cam-tag"><i data-icon="camera"></i><b id="wristLabel">腕部相机</b></span>
+              <button
+                id="swap"
+                class="swap-cam"
+                title="交换两个独立视角"
+                aria-label="交换主视角与腕部相机"
+              >
+                <i data-icon="swap"></i>
+              </button>
+            </section>
+            <section class="panel pose">
+              <div class="row head">
+                <h2><i data-icon="target"></i>末端位姿</h2>
+                <span class="aux">TCP · 基座坐标系</span>
+                <button id="copyPose" class="flat" title="复制当前末端位姿">
+                  <i data-icon="copy"></i>复制
+                </button>
+              </div>
+              <div class="readings" id="readings"></div>
+              <div class="grip">
+                <div class="row">
+                  <h3><i data-icon="grip"></i>夹爪开度</h3>
+                  <output id="width"></output>
+                </div>
+                <div class="grip-controls">
+                  <button id="closeGrip" class="base" title="闭合夹爪">闭合</button>
+                  <button
+                    id="lessGrip"
+                    class="nudge"
+                    aria-label="夹爪开度减少 1 毫米"
+                    title="开度减小 1 mm"
+                  >
+                    <i data-icon="minus"></i>
+                  </button>
+                  <input
+                    id="gripper"
+                    type="range"
+                    min="0"
+                    max="80"
+                    step="1"
+                    value="80"
+                    aria-label="夹爪开度（毫米）"
+                  />
+                  <button
+                    id="moreGrip"
+                    class="nudge"
+                    aria-label="夹爪开度增加 1 毫米"
+                    title="开度增大 1 mm"
+                  >
+                    <i data-icon="plus"></i>
+                  </button>
+                  <button id="openGrip" class="base" title="完全打开夹爪">张开</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div id="buttons" class="control-column joint-hidden">
+          <section class="panel joints closed">
+            <div class="row head">
+              <h2>
+                <i data-icon="joint"></i>关节角控制<button
+                  class="eye"
+                  id="jointEye"
+                  aria-expanded="false"
+                  aria-controls="joints"
+                  aria-label="显示关节角控制"
+                >
+                  <i data-icon="eyeOff"></i>
+                </button>
+              </h2>
+              <span class="closed-hint">已隐藏</span>
+              <div class="step" role="group" aria-label="关节角步长">
+                <span>步长</span>
+                <label class="step-field">
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    spellcheck="false"
+                    id="jointStep"
+                    value="1"
+                    aria-label="自定义关节角步长（°）"
+                  />
+                  <span>°</span>
+                </label>
+              </div>
+            </div>
+            <div id="joints"></div>
+          </section>
+          <section class="panel cartesian">
+            <div class="row head">
+              <h2>
+                <i data-icon="axis"></i>末端增量控制<button
+                  class="eye"
+                  id="eeEye"
+                  aria-expanded="true"
+                  aria-controls="trans rot"
+                  aria-label="隐藏末端增量控制"
+                >
+                  <i data-icon="eye"></i>
+                </button>
+              </h2>
+              <span class="closed-hint">已隐藏</span>
+              <div class="segmented" role="group" aria-label="末端增量坐标系">
+                <button id="world" aria-pressed="true" title="沿基座坐标轴移动">基座系</button>
+                <button id="tool" aria-pressed="false" title="沿夹爪局部坐标轴移动">工具系</button>
+              </div>
+            </div>
+            <div class="motion" id="trans">
+              <div class="row">
+                <h3>平移</h3>
+                <div class="step" role="group" aria-label="平移步长">
+                  <span>步长</span>
+                  <label class="step-field">
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      spellcheck="false"
+                      id="transStep"
+                      value="5"
+                      aria-label="自定义平移步长（mm）"
+                    />
+                    <span>mm</span>
+                  </label>
+                </div>
+              </div>
+              <div class="keypad"></div>
+            </div>
+            <div class="motion" id="rot">
+              <div class="row">
+                <h3>旋转</h3>
+                <div class="step" role="group" aria-label="旋转步长">
+                  <span>步长</span>
+                  <label class="step-field">
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      spellcheck="false"
+                      id="rotStep"
+                      value="1"
+                      aria-label="自定义旋转步长（°）"
+                    />
+                    <span>°</span>
+                  </label>
+                </div>
+              </div>
+              <div class="keypad"></div>
+            </div>
+          </section>
+        </div>
+        <div id="gizmo" aria-label="独立拖拽控制区" role="group">
+          <section class="panel axis-pad" aria-labelledby="moveTitle">
+            <div class="row head">
+              <h2 id="moveTitle"><i data-icon="axis"></i>末端平移</h2>
+              <span class="gesture">沿箭头拖动</span>
+            </div>
+            <svg
+              id="movePad"
+              class="pad"
+              xmlns="http://www.w3.org/2000/svg"
+              role="group"
+              aria-label="沿 X、Y、Z 轴拖动"
+            ></svg>
+          </section>
+          <section class="panel axis-pad" aria-labelledby="turnTitle">
+            <div class="row head">
+              <h2 id="turnTitle"><i data-icon="orbit"></i>末端旋转</h2>
+              <span class="gesture">沿圆环拖动</span>
+            </div>
+            <svg
+              id="turnPad"
+              class="pad"
+              xmlns="http://www.w3.org/2000/svg"
+              role="group"
+              aria-label="沿 Roll、Pitch、Yaw 圆环拖动"
+            ></svg>
+          </section>
+          <section class="panel pad-config">
+            <div class="row head">
+              <h2><i data-icon="joint"></i>操控设置</h2>
+            </div>
+            <div class="pad-options">
+              <div class="row">
+                <h3>坐标系</h3>
+                <div class="segmented" role="group" aria-label="拖拽坐标系">
+                  <button id="padWorld" aria-pressed="true">基座系</button
+                  ><button id="padTool" aria-pressed="false">工具系</button>
+                </div>
+              </div>
+              <div class="row">
+                <h3>灵敏度</h3>
+                <div class="segmented" role="group" aria-label="拖拽灵敏度">
+                  <button id="normal" aria-pressed="true">标准</button
+                  ><button
+                    id="fine"
+                    aria-pressed="false"
+                    title="灵敏度降到标准的 20%，也可按住 Shift 开始拖动"
+                  >
+                    精细
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="pad-claw">
+              <h3><i data-icon="grip"></i>夹爪控制</h3>
+              <div class="row">
+                <button id="padClose" class="base"><i data-icon="inward"></i>闭合</button>
+                <button id="padOpen" class="base"><i data-icon="outward"></i>张开</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <button id="exitFocus" aria-label="退出简约模式" title="退出简约模式 (Esc)" hidden>
+        <i data-icon="shrink"></i>
+      </button>
+      <div id="toast" role="status" hidden></div>
+      <dialog id="docs">
+        <div class="row head">
+          <h2><i data-icon="code"></i>程序接口</h2>
+          <button class="flat" id="dismiss" aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <div class="docs-body">
+          <div class="row">
+            <div class="segmented tabs">
+              <button id="jsTab" aria-pressed="true">JavaScript</button
+              ><button id="pyTab" aria-pressed="false">Python</button>
+            </div>
+            <button class="flat" id="copyCode"><i data-icon="copy"></i>复制示例</button>
+          </div>
+          <p id="codeHint"></p>
+          <pre id="code"></pre>
+          <p>
+            <strong>增量约定</strong>　前三项为沿 X、Y、Z
+            轴的位移（mm），后三项为旋转向量（°）。<code>world</code> 使用基座系，<code>tool</code>
+            使用当前工具系。
+          </p>
+          <p>
+            <strong>读取状态</strong>　<code>getState()</code> 返回关节角、TCP
+            位姿、夹爪开度、当前场景指令、面板显隐和更新序号。<code>capture('main')</code> 和
+            <code>capture('wrist')</code> 返回 PNG 数据地址。<code>observe()</code>
+            可同步获取机器人状态及两张 640 × 400 图像。
+          </p>
+          <p>
+            <strong>多轴指令</strong>　<code>step()</code> 可同时提交关节、末端与夹爪增量。<code
+              >listScenes()</code
+            >
+            列出任务，<code>selectScene(id)</code> 切换任务，<code
+              >setControls({joint:false, ee:true})</code
+            >
+            只展示末端控制。
+          </p>
+          <div class="note">
+            MuJoCo
+            模拟双指接触、摩擦与重力。相机和机器人状态是控制反馈。物体与目标坐标、抓取判定和任务结果不对外提供。当前页面只控制仿真模型。
+          </div>
+        </div>
+      </dialog>
+      <script src="vendor/three.min.js"></script>
+      <script src="assets/wood.js"></script>
+      <script src="assets/panda-assets.js"></script>
+      <script src="src/kinematics.js"></script>
+      <script src="src/props.js"></script>
+      <script src="src/kitchen.js"></script>
+      <script src="src/scene.js?v=2"></script>
+      <script src="vendor/mujoco.js"></script>
+      <script src="src/robot-shapes.js"></script>
+      <script src="src/physics.js"></script>
+      <script src="src/simulation.js?v=2"></script>
+      <script src="src/input.js?v=3"></script>
+      <script src="src/gizmo.js"></script>
+      <script src="src/ui.js?v=6"></script>
+      <script src="src/bridge.js"></script>
+    </template>
+    <script src="src/welcome.js?v=4"></script>
+  </body>
+</html>

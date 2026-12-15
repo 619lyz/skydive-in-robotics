@@ -1,0 +1,457 @@
+/* One entry in the regular toolbar. Keep the two mode selectors reachable on small screens. */
+#focusMode {
+  color: #2259c8;
+  background: #f3f7ff;
+  border-color: #d7e4ff;
+}
+#focusMode:hover {
+  background: #e5eeff;
+  border-color: #a8c5ff;
+}
+@media (max-width: 810px) {
+  .topbar nav .base,
+  .topbar nav .flat {
+    font-size: 0;
+    gap: 0;
+    width: 34px;
+    padding: 0;
+  }
+}
+@media (max-width: 370px) {
+  .topbar .mode-switch button {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  .topbar nav .base,
+  .topbar nav .flat {
+    width: 30px;
+  }
+}
+
+/* Use the open space in the simulator toolbar so the prompt never covers a camera. */
+#focusTip {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 6px 7px 6px 14px;
+  gap: 12px;
+  line-height: 1.4;
+  border-radius: 12px;
+  border: 1px solid #c9dbff;
+  background: white;
+  box-shadow: 0 4px 15px #24519719;
+}
+#focusTip > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+#focusTip p {
+  color: #526685;
+  font-size: 13px;
+  margin-top: 2px;
+}
+#focusTip kbd {
+  font: 12px var(--numeric);
+  padding: 0 4px;
+  background: #f6f8fc;
+  border: 1px solid #c5d1e4;
+  border-radius: 4px;
+}
+#tryFocus {
+  font-weight: 600;
+  color: #1857d8;
+  background: var(--tint);
+  min-height: 34px;
+  padding: 0 11px;
+}
+#tryFocus:hover {
+  background: #deebff;
+}
+#dismissFocusTip {
+  color: #647895;
+  width: 30px;
+  height: 32px;
+  margin-left: -6px;
+}
+#dismissFocusTip:hover {
+  background: #f0f4fa;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #focusTip {
+    animation: show-tip 200ms ease-out;
+  }
+  @keyframes show-tip {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}
+@media (max-width: 1260px) {
+  #focusTip {
+    padding-inline: 10px 5px;
+    gap: 9px;
+    font-size: 13px;
+  }
+  #focusTip p {
+    font-size: 12px;
+  }
+  #focusTip > svg {
+    display: none;
+  }
+}
+@media (max-width: 1150px) {
+  .topbar:has(#focusTip:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: var(--bar) auto;
+    height: auto;
+  }
+  #focusTip {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: 0 auto 8px;
+  }
+}
+@media (max-width: 480px) {
+  #focusTip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 10px;
+    gap: 8px;
+  }
+  #dismissFocusTip {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+  }
+  #tryFocus {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Each camera owns a clean rectangle. No controls float on its image. */
+.focus-mode {
+  --gap: clamp(8px, 1.35dvh, 16px);
+  --deck: clamp(220px, 34dvh, 375px);
+  --pad: clamp(14px, 1.4vw, 25px);
+}
+.focus-mode
+  :is(.topbar, .scene-header, .cam-tag, .toolbar, .swap-cam, .eye, .closed, .pose .head, .readings),
+.focus-mode #gizmo .head {
+  display: none;
+}
+.focus-mode main {
+  height: 100dvh;
+  min-height: 530px;
+  max-width: none;
+  padding: var(--gap);
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--deck);
+}
+.focus-mode :is(.visual-column, .scene, .lower-deck) {
+  display: contents;
+}
+.focus-mode :is(.viewport, .wrist-panel) {
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 12px;
+}
+.focus-mode .panel {
+  box-shadow: none;
+}
+.focus-mode .axis-pad {
+  grid-template-rows: 1fr;
+  padding: 8px;
+}
+.focus-mode .pad-options .segmented button {
+  height: clamp(32px, 4dvh, 42px);
+}
+.focus-mode .pad-claw {
+  flex: 1;
+  padding: 0 0 6px;
+}
+.focus-mode #exitFocus {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  color: #63748a;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.focus-mode #exitFocus svg {
+  display: block;
+  color: inherit;
+  width: 18px;
+  height: 18px;
+}
+.focus-mode #exitFocus:hover,
+.focus-mode #exitFocus:focus-visible {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+/* Button controls share one row below the video, with no slots for hidden panels. */
+.focus-mode:not(.axis-mode) {
+  --deck: clamp(302px, 40dvh, 450px);
+  --control-head: clamp(44px, 5.6dvh, 60px);
+}
+.focus-mode:has(#buttons.joint-hidden):not(.axis-mode) {
+  --deck: clamp(254px, 33dvh, 368px);
+}
+.focus-mode:has(#buttons.joint-hidden.ee-hidden):not(.axis-mode) {
+  --deck: 124px;
+}
+.focus-mode #buttons {
+  grid-column: 1/-1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(286px, 0.76fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+.focus-mode #buttons:is(.joint-hidden, .ee-hidden) {
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+}
+.focus-mode #buttons.joint-hidden.ee-hidden {
+  grid-template-columns: 1fr;
+}
+.focus-mode #buttons.joint-hidden.ee-hidden .pose {
+  width: min(100%, 650px);
+  justify-self: center;
+}
+.focus-mode #buttons :is(.joints, .cartesian):not(.closed) {
+  display: flex;
+  gap: 0;
+}
+.focus-mode #buttons .head {
+  height: var(--control-head);
+}
+.focus-mode #buttons .motion {
+  justify-content: center;
+  gap: clamp(6px, 1dvh, 12px);
+}
+.focus-mode #buttons .keypad {
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+}
+.focus-mode #buttons .pair {
+  height: clamp(41px, 6.8dvh, 75px);
+}
+.focus-mode .grip {
+  height: 100%;
+  border: 0;
+  gap: clamp(9px, 2.1dvh, 24px);
+}
+.focus-mode #width {
+  margin-left: 12px;
+}
+.focus-mode #buttons .grip-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.focus-mode .grip-controls .base {
+  grid-row: 2;
+  height: clamp(36px, 5dvh, 50px);
+  width: calc(50% - 5px);
+  grid-column: 1/-1;
+}
+.focus-mode #openGrip {
+  justify-self: end;
+}
+.focus-mode #buttons.joint-hidden.ee-hidden .grip-controls {
+  display: flex;
+}
+.focus-mode #buttons.joint-hidden.ee-hidden .base {
+  width: 80px;
+}
+.focus-mode #buttons :is(.grip-controls, #joints) .nudge {
+  height: var(--control);
+  width: var(--control);
+}
+.focus-mode #buttons .joint {
+  --control: clamp(28px, 3.7dvh, 42px);
+  grid-template-columns: 23px minmax(0, 1fr) 64px var(--control) var(--control);
+}
+
+@media (min-width: 901px) {
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) .grip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--control-head) 1fr;
+    gap: 0;
+    padding-bottom: var(--pad);
+  }
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) .grip > .row {
+    border-bottom: 1px solid #e9edf2;
+  }
+  .focus-mode .grip-controls {
+    grid-template-rows: 1fr auto;
+  }
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) .grip-controls {
+    --control: clamp(36px, 5.3dvh, 54px);
+  }
+  .focus-mode .grip-controls .base {
+    height: clamp(44px, 6.8dvh, 75px);
+    font-size: 15px;
+  }
+}
+@media (max-width: 1040px) {
+  .focus-mode #buttons {
+    grid-template-columns: 1fr 1fr minmax(255px, 0.8fr);
+  }
+  .focus-mode #buttons .joint {
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .focus-mode {
+    --deck: clamp(310px, 43dvh, 440px);
+  }
+  .focus-mode #gizmo {
+    grid-template-rows: minmax(0, 1fr) 108px;
+  }
+  .focus-mode .pad-claw {
+    padding: 0 0 0 12px;
+  }
+  .focus-mode .pad-options .segmented button {
+    height: 29px;
+  }
+  .focus-mode:not(.axis-mode) main {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: minmax(220px, 1fr) auto;
+  }
+  .focus-mode #buttons .joint {
+    --control: 30px;
+  }
+}
+@media (min-width: 671px) and (max-width: 900px) {
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 326px 105px;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .pose {
+    grid-column: 1 / -1;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .grip {
+    gap: 5px;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .grip-controls {
+    display: flex;
+    gap: 6px;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .grip-controls .base {
+    width: auto;
+  }
+  .focus-mode #buttons:is(.joint-hidden, .ee-hidden) {
+    height: var(--deck);
+    grid-template-columns: minmax(305px, 1.5fr) minmax(264px, 1fr);
+  }
+  .focus-mode #buttons.joint-hidden.ee-hidden {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 670px) {
+  .focus-mode {
+    --gap: 7px;
+    --pad: 12px;
+  }
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+  }
+  .focus-mode #buttons .joints {
+    height: 320px;
+  }
+  .focus-mode #buttons .cartesian {
+    height: 225px;
+  }
+  .focus-mode #buttons .pose {
+    height: 100px;
+  }
+  .focus-mode #buttons .grip {
+    gap: 6px;
+  }
+  .focus-mode #buttons .grip-controls {
+    display: flex;
+    gap: 6px;
+  }
+  .focus-mode #buttons .grip-controls .base {
+    width: auto;
+  }
+  .focus-mode #buttons .pair {
+    height: 38px;
+  }
+  .focus-mode #buttons .motion {
+    gap: 6px;
+  }
+}
+@media (max-width: 555px) {
+  .focus-mode {
+    --deck: clamp(252px, 37dvh, 350px);
+  }
+  .focus-mode main,
+  .focus-mode:not(.axis-mode) main {
+    grid-template-columns: 1fr;
+  }
+  .focus-mode.axis-mode main {
+    grid-template-rows: minmax(142px, 1.1fr) minmax(130px, 1fr) var(--deck);
+  }
+  .focus-mode:not(.axis-mode) main {
+    grid-template-rows: minmax(164px, 1fr) minmax(142px, 0.87fr) auto;
+  }
+  .focus-mode #gizmo {
+    grid-template-rows: minmax(0, 1fr) 100px;
+    gap: var(--gap);
+  }
+  .focus-mode .axis-pad {
+    padding: 3px;
+  }
+  .focus-mode .pad-claw {
+    padding-left: 7px;
+    margin-right: 7px;
+  }
+  .focus-mode .pad-options .segmented button {
+    min-width: 39px;
+    height: 27px;
+  }
+  .focus-mode .pad-options .row {
+    gap: 4px;
+  }
+}
+
+/* On a narrow phone, a single camera row keeps the gripper within reach
+   when all thirteen control axes are visible at once. */
+@media (max-width: 555px) {
+  .focus-mode:not(.axis-mode):has(#buttons:not(.joint-hidden, .ee-hidden)) main {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: minmax(145px, 1fr) auto;
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .joints {
+    height: clamp(286px, 36dvh, 330px);
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .joint {
+    --control: clamp(26px, 3.25dvh, 30px);
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) #joints {
+    padding: 4px 0 6px;
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .cartesian .head {
+    height: 40px;
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .cartesian {
+    height: 212px;
+  }
+  .focus-mode #buttons .pose {
+    height: 94px;
+  }
+}
