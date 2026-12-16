@@ -30,9 +30,9 @@ Third-party notices are in licenses/.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f6fa" />
     <link rel="icon" href="assets/star.svg" type="image/svg+xml" />
-    <title>Skydive in Robotics · 机械臂仿真台</title>
+    <title>Skydive in Robotics · 单臂与双臂</title>
     <link rel="stylesheet" href="src/style.css?v=3" />
-    <link rel="stylesheet" href="src/welcome.css?v=5" />
+    <link rel="stylesheet" href="src/welcome.css?v=6" />
     <link rel="stylesheet" href="src/focus.css?v=4" />
   </head>
   <body>
@@ -92,7 +92,7 @@ Third-party notices are in licenses/.
               Skydive <span>in Robotics</span>
             </h2>
             <p class="welcome-question">
-              只看双路相机画面、只用屏幕控件，<br />OpenAI Skydive 能完成机械臂仿真任务吗？
+              只看相机画面、只用屏幕控件，<br />OpenAI Skydive 能完成机械臂仿真任务吗？
             </p>
           </div>
           <div class="welcome-art" aria-hidden="true">
@@ -125,8 +125,12 @@ Third-party notices are in licenses/.
                 Star on GitHub
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
               </a>
-              <a id="enterSim" href="#sim"
-                >进入仿真
+              <a id="enterSim" class="launch" href="#sim">
+                单臂仿真
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+              </a>
+              <a id="enterDual" class="launch" href="dual/index.html" title="双臂抬锅与积木堆叠">
+                双臂仿真
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
               </a>
             </div>
@@ -139,16 +143,25 @@ Third-party notices are in licenses/.
           </div>
         </div>
         <div class="welcome-footer">
-          <a
-            href="https://github.com/619lyz/skydive-in-robotics/blob/main/LICENSE?tab=readme-ov-file"
-            target="_blank"
-            rel="noopener noreferrer"
-            >MIT License</a
-          >
+          <div class="welcome-meta">
+            <a
+              href="https://github.com/619lyz/skydive-in-robotics/blob/main/LICENSE?tab=readme-ov-file"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MIT License</a
+            >
+            <a
+              id="changelog"
+              href="https://github.com/619lyz/skydive-in-robotics/blob/main/CHANGELOG.md?tab=readme-ov-file"
+              target="_blank"
+              rel="noopener noreferrer"
+              >更新日志</a
+            >
+          </div>
           <div class="welcome-specs" lang="en">
             Franka Panda <span></span> MuJoCo <span></span> WebAssembly
           </div>
-          <a href="#sim" class="skip-key"><kbd>Esc</kbd> 跳过开屏</a>
+          <a href="#sim" class="skip-key"><kbd>Esc</kbd> 进入单臂</a>
         </div>
       </div>
     </dialog>
@@ -540,6 +553,6 @@ Third-party notices are in licenses/.
       <script src="src/ui.js?v=6"></script>
       <script src="src/bridge.js"></script>
     </template>
-    <script src="src/welcome.js?v=4"></script>
+    <script src="src/welcome.js?v=5"></script>
   </body>
 </html>

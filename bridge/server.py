@@ -25,6 +25,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "web"
+PAGES = {"/": ROOT / "index.html", "/dual/": ROOT / "dual" / "index.html"}
 STATIC = {".js", ".css", ".woff", ".woff2", ".ttf", ".png", ".jpg", ".webp",
           ".svg", ".ico", ".bin", ".wasm", ".glb"}
 POLL = 8
@@ -236,9 +237,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.command in ("GET", "HEAD"):
             if path == "/health":
                 return self.send_body(200, {"service": "skydive", "connected": bridge.connected()})
-            file = (ROOT / ("index.html" if path == "/" else path.lstrip("/"))).resolve()
+            file = PAGES.get(path, ROOT / path.lstrip("/")).resolve()
             if (ROOT in file.parents and file.is_file() and
-                    (file == ROOT / "index.html" or file.suffix.lower() in STATIC or
+                    (file in PAGES.values() or file.suffix.lower() in STATIC or
                      ROOT / "licenses" in file.parents)):
                 mime = mimetypes.guess_type(str(file))[0] or "application/octet-stream"
                 return self.send_body(200, file.read_bytes(), mime)

@@ -1,10 +1,10 @@
 # Skydive in Robotics
 
-Can OpenAI Skydive complete simulated robot manipulation tasks using only two camera views and on-screen controls?
+Can OpenAI Skydive complete simulated robot manipulation tasks using only camera views and on-screen controls?
 
-只看双路相机画面、只用屏幕控件，OpenAI Skydive 能完成机械臂仿真任务吗？
+只看相机画面、只用屏幕控件，OpenAI Skydive 能完成机械臂仿真任务吗？
 
-**[Project home · 项目首页](https://619lyz.github.io/skydive-in-robotics/)**　·　[Open simulator · 直达仿真台](https://619lyz.github.io/skydive-in-robotics/#sim)　·　[操作与接口指南](docs/guide.zh-CN.md)　·　[逆运动学与观测边界](docs/kinematics.zh-CN.md)
+**[Project home · 项目首页](https://619lyz.github.io/skydive-in-robotics/)** · [Single arm · 单臂仿真](https://619lyz.github.io/skydive-in-robotics/#sim) · [Dual arms · 双臂仿真](https://619lyz.github.io/skydive-in-robotics/dual/) · **[Changelog · 更新日志](CHANGELOG.md)**
 
 ## Skydive in action · 仿真演示
 
@@ -18,9 +18,21 @@ Both recordings show the main camera, wrist camera and controls at 3× speed. �
 
 Use a computer for the simulator. Phones show a desktop recommendation and a link to star the project on GitHub. 手机仅显示电脑端使用提示和 GitHub Star 入口。
 
-Select **进入仿真** on the start screen or press Esc. The six end-effector controls start open and the joint controls start collapsed. Choose one of five tasks in the upper left. MuJoCo runs locally in WebAssembly, and Three.js renders both camera views. The interface is in Chinese. You can operate the arm yourself or start Skydive separately.
+Both simulators run MuJoCo locally in WebAssembly. Three.js renders the camera views. You can operate the arms yourself or start Skydive separately. 浏览器在本地运行 MuJoCo 仿真，Three.js 渲染相机画面。可以自己操作，也可以单独启动 Skydive 来测试。
 
-在开屏页选择「进入仿真」或按 Esc，默认进入「按钮控制」，展开六维末端增量，收起关节角控制。点击左上角的场景名选择任务。浏览器在本地运行 MuJoCo 物理仿真，Three.js 渲染两路画面。可以自己操作，也可以单独启动 Skydive 来测试。
+### [Dual arms · 双臂仿真](https://619lyz.github.io/skydive-in-robotics/dual/)
+
+Select **双臂仿真** to [lift a pot](https://619lyz.github.io/skydive-in-robotics/dual/) or [stack two blocks](https://619lyz.github.io/skydive-in-robotics/dual/?task=stack_blocks_two). Watch both arms in the main view and each gripper in its own wrist view. The arms start independent. Enable **双臂同步** to move them together. Press Esc to unlink them.
+
+点击「双臂仿真」，选择双臂抬锅或积木堆叠。用主视角观察双臂配合，用左右腕相机分别对准夹爪。默认独立控制，开启「双臂同步」后可同时移动或开合，按 Esc 取消同步。[操作示例与 JavaScript 接口 · Dual-arm guide](docs/dual.md)
+
+[![Two Panda arms holding a pot by its handles · 双臂夹住两侧锅柄抬锅](docs/dual-preview.png)](https://619lyz.github.io/skydive-in-robotics/dual/)
+
+### [Single arm · 单臂仿真](https://619lyz.github.io/skydive-in-robotics/#sim)
+
+Select **单臂仿真** or press Esc on the home page. Choose one of five tasks in the upper left. The end-effector controls start open and the joint controls start collapsed.
+
+在开屏页选择「单臂仿真」或按 Esc。默认展开六维末端增量，收起关节角控制。点击左上角的场景名选择任务。[操作与接口指南](docs/guide.zh-CN.md) · [逆运动学与观测边界](docs/kinematics.zh-CN.md)
 
 [![Franka Panda with main and wrist cameras and end-effector controls · 主视角、腕部相机与独立操控区](docs/preview.png)](https://619lyz.github.io/skydive-in-robotics/#sim)
 
@@ -29,13 +41,13 @@ Select **进入仿真** on the start screen or press Esc. The six end-effector c
 | Drag · 拖拽控制 | Drag XYZ arrows or rotation rings. Use **精细** for smaller motions. 拖动箭头平移，拖动圆环旋转，选「精细」微调。 | Main and wrist cameras. 主视角与腕部相机。 |
 | Buttons · 按钮控制 | Adjust seven joints or six end-effector increments. Click a step size or type a custom value. Hold to repeat or press multiple buttons at once on a touchscreen. 用眼睛图标切换面板。点选步长或直接输入数值，支持长按和多点同时按压。 | Cameras, joint angles, tool pose and gripper width. 两路画面、关节角、末端位姿和夹爪开度。 |
 
-### [Focus mode · 简约模式](https://619lyz.github.io/skydive-in-robotics/#focus)
+### [Single-arm focus mode · 单臂简约模式](https://619lyz.github.io/skydive-in-robotics/#focus)
 
 For Skydive tests, select **进入简约模式** in the simulator prompt. To pick a task and controls first, dismiss the prompt and click **简约模式** in the toolbar when ready. Only the two camera views and active controls remain. Drag the main view to rotate the camera or double-click it to restore the default view. Include the task goal in your prompt. Press Esc or use the small icon next to the gripper controls to return without resetting the simulation.
 
 用 Skydive 测试时，推荐点击仿真台提示里的「进入简约模式」。也可以先关闭提示，选好任务和操控方式，再点右上角「简约模式」。简约模式只保留两路画面和当前展开的操控台。拖动主画面可以换视角，双击可恢复默认视角。请在指令里写清任务目标。按 Esc 或点夹爪区的收起图标可返回，场景不会重置。
 
-### Prompt for Skydive · 测试指令模板
+### Single-arm prompt for Skydive · 单臂测试指令模板
 
 > Complete this task — [insert the goal]. Use the six end-effector controls and the gripper. Use only the two camera views and the on-screen controls. Check both views after releasing the object. Report what you see and any uncertainty. Do not reset, inspect the source or use an API.
 
@@ -53,9 +65,9 @@ Grasping depends on contact and friction. The operator judges success from the i
 
 ## Scope · 实验范围
 
-This is an independent simulation project. Two tasks follow the goals of [LIBERO-Spatial 03 and 06](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/libero/libero/benchmark/libero_suite_task_map.py). The scenes, camera setup and initial states are custom. The other three tasks are original. Results are specific to this simulator.
+This is an independent simulation project. Two single-arm tasks follow the goals of [LIBERO-Spatial 03 and 06](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/libero/libero/benchmark/libero_suite_task_map.py). The scenes, camera setup and initial states are custom. Three single-arm tasks are original. The [two dual-arm tasks](docs/dual.md) adapt RoboTwin 2.0 layouts to MuJoCo. Results are specific to this simulator.
 
-这是独立开发的仿真项目。两项任务参考 LIBERO-Spatial 第 3、6 项的目标，场景、相机和初始状态由本项目重建。另有三项自定义任务。测试结果不能与官方 LIBERO 成功率直接比较。项目只控制模拟机械臂。
+这是独立开发的仿真项目。两项单臂任务参考 LIBERO-Spatial 第 3、6 项的目标，场景、相机和初始状态由本项目重建。另有三项自定义单臂任务。双臂任务参考 RoboTwin 2.0 的布局，在 MuJoCo 中重建。测试结果仅适用于本项目。项目只控制模拟机械臂。
 
 ## Run locally · 本地运行
 
@@ -67,20 +79,26 @@ Download the repository, extract it and open [`web/index.html`](web/index.html) 
 | --- | --- |
 | [`web/`](web/) | Browser app, source, assets and dependencies · 网页、源码、模型与依赖 |
 | [`docs/`](docs/) | Task demos, controls, API and simulation limits · 任务演示、操作指南、接口与仿真边界 |
-| [`bridge/`](bridge/) | Optional local Python service and example · 可选的本机 Python 服务与示例 |
+| [`bridge/`](bridge/) | Optional Python bridge for the single arm · 可选的单臂本机 Python 服务与示例 |
 | [`tests/`](tests/) | Kinematics, contact physics and browser integration · 运动学、接触物理与网页联调测试 |
 
 <details>
 <summary>Developer commands · 开发与测试</summary>
 
-Run from the repository root. The browser console exposes `window.skydive`. The Python bridge only serves a local browser session.
+Run from the repository root. The browser console exposes `window.skydive`. The Python bridge controls the single-arm page in a local browser session.
 
-在仓库根目录执行命令。浏览器控制台可使用 `window.skydive`。Python 接口仅连接本地服务打开的页面。
+在仓库根目录执行命令。浏览器控制台可使用 `window.skydive`。Python 接口仅控制本地服务打开的单臂页面。
 
 ```sh
 # Node.js 24
 node tests/test_ik.cjs
 node tests/test_physics.cjs
+node tests/dual_physics.cjs
+node tests/dual_goals.cjs
+
+# Playwright + Chrome
+node tests/check_entry.cjs
+node tests/check_dual.cjs
 
 # Python 3.9+
 python3 bridge/server.py
@@ -107,6 +125,6 @@ git subtree push --prefix=web origin gh-pages
 
 ## License · 许可
 
-Original code is available under the [MIT License](LICENSE). MuJoCo, the Panda model, Three.js, the GitHub Octicon and the wood texture retain their [upstream licenses and notices](web/licenses/).
+Original code is available under the [MIT License](LICENSE). The RoboTwin task adaptations, MuJoCo, the Panda model, Three.js, the GitHub Octicon and the wood texture retain their [upstream licenses and notices](web/licenses/).
 
-原创代码采用 MIT 许可证。物理引擎、机械臂模型、渲染库、GitHub 图标及木纹贴图遵循各自的许可条款。
+原创代码采用 MIT 许可证。[RoboTwin 任务移植](web/licenses/RoboTwin-LICENSE.txt)、物理引擎、机械臂模型、渲染库、GitHub 图标及木纹贴图遵循各自的许可条款。
